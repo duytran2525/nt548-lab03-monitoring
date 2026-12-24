@@ -17,6 +17,8 @@ Bộ kiểm tra đối chiếu hai lần chạy nội bộ, một lần gửi th
 - [Lượt gửi thật ngày 14/12/2026](https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49233870129) đã đạt. Prometheus báo `Firing` sau 20 giây kể từ lần đầu bộ thử ghi nhận HTTP 503. [Kênh Slack](evidence/live-slack.jpg) và [Hộp thư đến Gmail](evidence/live-gmail.jpg) đều có hai thông báo `firing` và `resolved`. [Log gửi thật](evidence/live-checks.json) lưu mốc thời gian, phản hồi API và bộ đếm của Alertmanager.
 - [Lượt thử nội bộ ngày 14/12/2026](https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49224714720) dựng cụm, xác thực HTTPS trên ba hostname, kiểm tra 3/3 target UP và đọc dữ liệu của 8/8 panel. Lỗi HTTP 503 làm `NT548HighErrorRate` chuyển sang Firing. Sau khi khôi phục, API trả HTTP 200 với cùng báo cáo số 8. Hai đầu nhận nội bộ nhận đủ cả firing và resolved.
 
+[SHA-256 của gói gốc](evidence/artifacts.json) giúp đối chiếu hai ảnh Grafana và log của lần gửi thật. Các ảnh Gmail và Slack là bằng chứng riêng tại nơi nhận.
+
 ## Chạy bằng GitHub Actions
 
 1. Mở [NT548 Lab 3 monitoring](https://github.com/duytran2525/nt548-lab03-monitoring/actions/workflows/nt548-lab3.yml), chọn **Run workflow** trên nhánh `main`. Giữ `send_external` ở trạng thái tắt khi thử nội bộ.

@@ -16,7 +16,7 @@
 | 14:21:38 | Prometheus báo inactive. Slack nhận tin resolved. |
 | 14:21:42 | Mỗi kênh có tổng cộng hai yêu cầu gửi thành công. |
 
-Ảnh dưới đây được chụp tại nơi nhận. Dòng cuối trong log yêu cầu đối chiếu thêm với nơi nhận vì bộ đếm của Alertmanager chỉ đo kết quả yêu cầu gửi. Resend hiển thị `Delivered` cho cả hai thư và cả hai tiêu đề đều xuất hiện trong Hộp thư đến của Gmail lúc 14:21. Gmail hiển thị giờ đến phút.
+Báo cáo Word và PDF dùng [dashboard cụm](live-nt548-cluster.png) và [dashboard ứng dụng](live-nt548-eightd.png) của chính lượt gửi thật này. Ảnh Slack và Gmail bên dưới được chụp tại nơi nhận. Dòng cuối trong log yêu cầu đối chiếu thêm với nơi nhận vì bộ đếm của Alertmanager chỉ đo kết quả yêu cầu gửi. Resend hiển thị `Delivered` cho cả hai thư và cả hai tiêu đề đều xuất hiện trong Hộp thư đến của Gmail lúc 14:21. Gmail hiển thị giờ đến phút.
 
 ### Kênh Slack
 
@@ -30,7 +30,7 @@ Nội dung tin resolved giữ lại tỷ lệ 14,06% trong mô tả của cảnh
 
 ## Thử nghiệm nội bộ
 
-Phần 4.1 và hai dashboard trong báo cáo Word dùng artifact `nt548-lab3-evidence` của [job 151434253376](https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49224714720/job/151434253376), commit [972c97f](https://github.com/duytran2525/nt548-8d-copilot/commit/972c97fb12d5e49c2cabf388db537ff0b6e4502d). [checks.json](checks.json) lưu mốc UTC. Thời gian trong bảng dưới là giờ Việt Nam ngày 14/12/2026.
+Hai ảnh trong phần thử nội bộ bên dưới lấy từ artifact `nt548-lab3-evidence` của [job 151434253376](https://github.com/duytran2525/nt548-8d-copilot/actions/runs/49224714720/job/151434253376), commit [972c97f](https://github.com/duytran2525/nt548-8d-copilot/commit/972c97fb12d5e49c2cabf388db537ff0b6e4502d). [checks.json](checks.json) lưu mốc UTC. Thời gian trong bảng dưới là giờ Việt Nam ngày 14/12/2026.
 
 | Giờ | Kiểm tra | Kết quả |
 | --- | --- | --- |
