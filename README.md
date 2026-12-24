@@ -10,7 +10,7 @@ Các lần chạy bên dưới có nguồn gốc từ repo đồ án. Repo này 
 python3 tests/check_evidence.py
 ```
 
-Bộ kiểm tra đối chiếu hai lần chạy nội bộ, một lần gửi thật, ba hostname, ba target, tám panel và chuỗi mở lỗi, phục hồi. [Các job gốc](evidence/runs.json) cần quyền đọc repo đồ án. Toàn bộ dữ liệu cần để kiểm tra ngoại tuyến đều có sẵn ở đây.
+Bộ kiểm tra đối chiếu hai lần chạy nội bộ, một lần gửi thật, ba hostname, ba target, tám panel và chuỗi mở lỗi, phục hồi. [Các job gốc](evidence/runs.json) nằm ở repo đồ án. Toàn bộ dữ liệu cần để kiểm tra ngoại tuyến đều có sẵn ở đây.
 
 
 - [Báo cáo Word theo mẫu](docs/Lab03_NT548_Nhom04.docx) và [minh chứng](evidence/).
@@ -25,11 +25,32 @@ Bộ kiểm tra đối chiếu hai lần chạy nội bộ, một lần gửi th
 2. Xem bước cài đặt để kiểm tra phiên bản Helm, Pod, Ingress, ServiceMonitor và PrometheusRule. Bước kiểm thử truy cập qua TLS, đọc kết quả PromQL, gây lỗi, kiểm tra thông báo và khôi phục dịch vụ.
 3. Tải artifact `nt548-lab3-evidence` để xem `checks.json` và ảnh hai dashboard. Cụm bị xóa cuối job. Muốn tự mở các giao diện, chạy trên máy Linux theo phần dưới.
 
+[Lượt chạy trong repo này ngày 25/12/2026](https://github.com/duytran2525/nt548-lab03-monitoring/actions/runs/51641730492) dùng chế độ `test` và đã đạt.
+
 Mặc định workflow dùng chế độ `test`. Alertmanager gửi email qua SMTP nội bộ và gửi nội dung Slack tới HTTP endpoint mô phỏng Incoming Webhook. Chỉ các thông báo của bài thực hành có nhãn `lab=nt548` mới đi vào hai kênh. Phần gửi ra Slack và hộp thư bên ngoài có hướng dẫn riêng ở câu 4.
 
 ## Chuẩn bị môi trường Linux
 
 Dùng Ubuntu 24.04 x86-64 với Docker Engine đang chạy, quyền chạy container kind, cổng loopback 8443 còn trống, Python 3.10+, curl, kubectl, Helm 3.18.6 và kind 0.30.0. Máy cần truy cập được GitHub, PyPI, các kho Helm và registry container. Trên Windows có thể dùng máy ảo Linux hỗ trợ eBPF hoặc chạy thẳng workflow. Thực hiện lệnh sau từ thư mục gốc repo trong Bash.
+
+Cài đúng phiên bản công cụ. Docker Engine cài theo [hướng dẫn chính thức](https://docs.docker.com/engine/install/ubuntu/).
+
+```bash
+sudo apt-get update && sudo apt-get install -y curl python3 python3-yaml
+cd "$(mktemp -d)"
+kind_url=https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64
+curl -fsSLO "$kind_url" && curl -fsSL "$kind_url.sha256sum" | sha256sum -c -
+curl -fsSLO https://dl.k8s.io/release/v1.33.4/bin/linux/amd64/kubectl
+echo "$(curl -fsSL https://dl.k8s.io/release/v1.33.4/bin/linux/amd64/kubectl.sha256)  kubectl" | sha256sum -c -
+curl -fsSLO https://get.helm.sh/helm-v3.18.6-linux-amd64.tar.gz
+curl -fsSL https://get.helm.sh/helm-v3.18.6-linux-amd64.tar.gz.sha256sum | sha256sum -c -
+tar xzf helm-v3.18.6-linux-amd64.tar.gz
+sudo install -m 755 kind-linux-amd64 /usr/local/bin/kind
+sudo install -m 755 kubectl linux-amd64/helm /usr/local/bin/
+cd -
+```
+
+Kiểm tra môi trường rồi dựng cụm.
 
 ```bash
 git switch main
