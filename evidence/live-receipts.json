@@ -1,0 +1,6 @@
+{
+  "run": "49233870129",
+  "verification": "Ảnh Slack và Gmail bên dưới ghi nhận đủ hai trạng thái. Resend báo Delivered cho cả hai thư. Thời gian trên Gmail hiển thị đến phút.",
+  "firing": {"slack": "14:21:03", "email": "14:21, Hộp thư đến"},
+  "resolved": {"slack": "14:21:38", "email": "14:21, Hộp thư đến"}
+}
