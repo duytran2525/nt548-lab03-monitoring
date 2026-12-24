@@ -16,7 +16,7 @@
 | 14:21:38 | Prometheus báo inactive. Slack nhận tin resolved. |
 | 14:21:42 | Mỗi kênh có tổng cộng hai yêu cầu gửi thành công. |
 
-Báo cáo Word và PDF dùng [dashboard cụm](live-nt548-cluster.png) và [dashboard ứng dụng](live-nt548-eightd.png) của chính lượt gửi thật này. Ảnh Slack và Gmail bên dưới được chụp tại nơi nhận. Dòng cuối trong log yêu cầu đối chiếu thêm với nơi nhận vì bộ đếm của Alertmanager chỉ đo kết quả yêu cầu gửi. Resend hiển thị `Delivered` cho cả hai thư và cả hai tiêu đề đều xuất hiện trong Hộp thư đến của Gmail lúc 14:21. Gmail hiển thị giờ đến phút.
+Báo cáo Word và PDF dùng [dashboard cụm](live-nt548-cluster.png) và [dashboard ứng dụng](live-nt548-eightd.png) của chính lượt gửi thật này. Ảnh Slack và Gmail bên dưới được chụp tại nơi nhận. Dòng cuối trong log yêu cầu đối chiếu thêm với nơi nhận vì bộ đếm của Alertmanager chỉ đo kết quả yêu cầu gửi. Cả hai tiêu đề đều xuất hiện trong Hộp thư đến của Gmail lúc 14:21. Gmail và Slack trong ảnh chỉ hiển thị giờ đến phút. Hai mốc giây của Slack và trạng thái `Delivered` của Resend được ghi trong [live-receipts.json](live-receipts.json), repo không lưu ảnh kèm theo.
 
 ### Kênh Slack
 
